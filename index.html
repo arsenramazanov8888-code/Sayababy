@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #1b102b, #51234d, #a34369);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Background glow */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #ff7eb5 0%, transparent 70%);
+    opacity: 0.22;
+    top: -200px;
+    left: -150px;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #c77dff 0%, transparent 70%);
+    opacity: 0.2;
+    bottom: -250px;
+    right: -150px;
+    pointer-events: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 12vw, 7rem);
+    color: #fff0f6;
+    text-shadow:
+        0 0 10px #ff8dc7,
+        0 0 25px #ff5fa2,
+        0 0 50px #ff2e93,
+        0 0 90px #ff2e93;
+    animation: glow 2.5s ease-in-out infinite alternate;
+    margin-bottom: 35px;
+}
+
+.subtitle {
+    color: #ffd5e8;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+button {
+    border: 1px solid rgba(255,255,255,0.5);
+    background: linear-gradient(135deg, #ff8dc7, #e85d9e);
+    color: white;
+    padding: 14px 38px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,105,180,0.5);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.09);
+    box-shadow: 0 0 35px rgba(255,105,180,0.9);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Question card */
+
+.card {
+    display: none;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    padding: 45px 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: cardAppear 0.8s ease;
+}
+
+.card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 7vw, 3rem);
+    color: #fff0f6;
+    text-shadow: 0 0 20px #ff8dc7;
+    margin-bottom: 30px;
+}
+
+.answers {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.answer {
+    min-width: 150px;
+    font-size: 1rem;
+}
+
+/* Final message */
+
+.final {
+    display: none;
+    animation: cardAppear 0.8s ease;
+}
+
+.final h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    color: #fff0f6;
+    text-shadow: 0 0 25px #ff5fa2;
+    margin-bottom: 20px;
+}
+
+.final p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #ffe0ed;
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.8;
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ff8dc7,
+                     0 0 25px #ff5fa2,
+                     0 0 50px #ff2e93;
+    }
+    to {
+        text-shadow: 0 0 20px #ffb5d8,
+                     0 0 45px #ff5fa2,
+                     0 0 85px #ff2e93;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media(max-width: 480px) {
+    .card {
+        padding: 35px 18px;
+    }
+
+    .answers {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .answer {
+        width: 100%;
+        max-width: 240px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- FIRST SCREEN -->
+    <div id="home">
+        <h1>I love you</h1>
+        <p class="subtitle">A little surprise for you ♡</p>
+        <button onclick="showQuestion()">нажми</button>
+    </div>
+
+    <!-- QUESTION SCREEN -->
+    <div class="card" id="question">
+        <h2>Цьяяя принсесочка</h2>
+
+        <div class="answers">
+            <button class="answer" onclick="chooseAnswer('Арсееки')">
+                Арсееки 💗
+            </button>
+
+            <button class="answer" onclick="chooseAnswer('Медвезооонка')">
+                Медвезооонка 🧸
+            </button>
+        </div>
+    </div>
+
+    <!-- FINAL SCREEN -->
+    <div class="final" id="final">
+        <h2>УРАААА! 💗</h2>
+        <p id="result"></p>
+        <p style="margin-top:20px">
+            Ты самое прекрасное чудо в моей жизни ♡
+        </p>
+        <div style="font-size:3rem; margin-top:25px">
+            💗 🧸 💗
+        </div>
+        <button onclick="restart()" style="margin-top:30px">
+            Ещё раз ♡
+        </button>
+    </div>
+
+</div>
+
+<script>
+function showQuestion() {
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('question').style.display = 'block';
+    createHearts(15);
+}
+
+function chooseAnswer(answer) {
+    document.getElementById('question').style.display = 'none';
+    document.getElementById('final').style.display = 'block';
+
+    document.getElementById('result').textContent =
+        answer + ' — самая любимая девочка на свете! ❤️';
+
+    createHearts(45);
+}
+
+function restart() {
+    document.getElementById('final').style.display = 'none';
+    document.getElementById('home').style.display = 'block';
+}
+
+function createHearts(amount) {
+    const symbols = ['💗', '💕', '💖', '✨', '🌸', '🧸'];
+
+    for (let i = 0; i < amount; i++) {
+        setTimeout(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration =
+                (4 + Math.random() * 4) + 's';
+
+            heart.style.fontSize =
+                (15 + Math.random() * 20) + 'px';
+
+            document.body.appendChild(heart);
+
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+        }, i * 100);
+    }
+}
+
+// Ambient floating decorations
+setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = ['💗', '✨', '💕'][
+        Math.floor(Math.random() * 3)
+    ];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+
+    document.body.appendChild(heart);
+
+    heart.addEventListener('animationend', () => heart.remove());
+}, 900);
+</script>
+
+</body>
+</html>
